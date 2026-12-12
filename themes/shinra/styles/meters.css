@@ -1,0 +1,100 @@
+/* Use live lengths as layer widths. The sheen runs across the filled
+   portion only. No numeric reading means no synthetic fill. */
+[data-ui="progress"] {
+  accent-color: var(--accent);
+  background:
+    linear-gradient(90deg, #2444dc, #6088f4 55%, #c4ccff)
+      0 100% / var(--health-percent) 100% no-repeat,
+    linear-gradient(#191923, #312f3a 22%, #524e56 50%, #676362 78%, #6d6d61);
+  box-shadow: 0 0 0 1px #e4e6f2, 1px 1px 0 1px #9092a2, 0 0 0 2px #0c0c18;
+}
+
+[data-ui="resource-meter"] {
+  color: var(--accent);
+  background:
+    linear-gradient(90deg, #20cc7c, #5cecb0 55%, #b8fcf4)
+      0 100% / var(--resource-percent) 3px no-repeat,
+    linear-gradient(#141638, #141638) 0 100% / 100% 3px no-repeat;
+}
+
+[data-ui="resource-meter"][data-level="empty"] { color: var(--muted); }
+[data-ui="resource-meter"][data-level="low"] { color: var(--theme-yellow); }
+[data-ui="resource-meter"][data-level="full"] { color: var(--friendly); }
+
+[data-ui="meter-segment"] {
+  border: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 transparent;
+  background: transparent;
+  color: var(--theme-mid);
+}
+
+[data-ui="meter-segment"][data-state="selected"] {
+  color: var(--friendly);
+  background: linear-gradient(#20cc7c33, #20cc7c00);
+  box-shadow: 0 0 0 transparent;
+}
+
+[data-ui="meter-segment"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--theme-hi);
+}
+
+[data-ui="meter-art"] {
+  stroke: var(--accent);
+  stroke-width: 1px;
+}
+
+/* A plain HP readout has no child meter. */
+[data-ui="health-bar"] {
+  background:
+    linear-gradient(90deg, #2444dc, #6088f4 55%, #c4ccff)
+      0 100% / var(--health-percent) 3px no-repeat,
+    linear-gradient(#141638, #141638) 0 100% / 100% 3px no-repeat;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+/* The numeric role also covers editable fields. Reserve the wide face
+   for measured readouts at desktop widths. */
+@media (min-width: 800px) {
+  [data-ui="health-bar"][data-health="normal"] {
+    font-family: Digits;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  [data-ui="health-bar"][data-health="low"] {
+    font-family: Digits;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  [data-ui="health-bar"][data-health="critical"] {
+    font-family: Digits;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+[data-ui="health-bar"][data-health="low"] {
+  color: var(--theme-yellow);
+}
+
+[data-ui="health-bar"][data-health="critical"] {
+  color: var(--theme-yellow);
+  background-color: #3c0a3022;
+  border-bottom: 1px solid var(--theme-red);
+}
+
+[data-ui="health-bar"][data-level="empty"] {
+  color: var(--hostile);
+  border-left: 3px double var(--theme-red);
+}
+
+/* A resource with health state wraps a second meter for grit lost.
+   Show the child's fill alongside its marks. Keep warnings on the wrapper
+   without drawing remaining grit underneath the loss gauge. */
+[data-ui="resource-meter"][data-health="normal"] { background-image: none; }
+[data-ui="resource-meter"][data-health="low"] { background-image: none; }
+[data-ui="resource-meter"][data-health="critical"] { background-image: none; }

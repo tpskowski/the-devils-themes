@@ -1,0 +1,73 @@
+name: Themes
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Theme release checks
+    runs-on: ubuntu-latest
+    outputs:
+      releases: ${{ steps.check.outputs.releases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: the-devils-themes
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: tpskowski/the-devils-toys
+          ref: c8aa807e2b8fa337215f94b19116791b55c65394
+          path: the-devils-toys
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: the-devils-toys
+      - id: check
+        name: Verify versions, catalogue, source and bundles with Toys
+        working-directory: the-devils-toys
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node --import tsx ../the-devils-themes/tools/check-releases.mjs "$BASE"
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify.outputs.releases != '[]'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.verify.outputs.releases) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Publish the checked ZIP at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ matrix.slug }}
+          TAG: ${{ matrix.tag }}
+        run: |
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            if [[ $(git rev-list -1 "refs/tags/$TAG") != "$GITHUB_SHA" ]]; then
+              echo "Tag $TAG already belongs to another commit"
+              exit 1
+            fi
+            if gh release view "$TAG" >/dev/null; then exit 0; fi
+          fi
+          jq -er --arg id "installed-$SLUG" '.[] | select(.id == $id) | .releaseNotes' index.json > "$RUNNER_TEMP/notes"
+          gh release create "$TAG" "dist/$SLUG.devilstheme.zip" --target "$GITHUB_SHA" \
+            --title "$TAG" --notes-file "$RUNNER_TEMP/notes"

@@ -1,0 +1,258 @@
+[data-ui="icon"] {
+  image-rendering: pixelated;
+}
+
+/* Buttons include color swatches and draggable map tokens. Keep their
+   application-provided fill, foreground and cursor, including on selection. */
+[data-ui="button"] {
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-mid),
+    inset 0 0 0 2px var(--theme-inner),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0px;
+  text-shadow: 2px 2px 0 #000000;
+  transition: border-color 120ms ease;
+}
+
+[data-ui="button-primary"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  cursor: url("art/hand.png") 41 5, pointer;
+  font-size: 18px;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+[data-ui="button"]:hover {
+  border-color: var(--theme-hi);
+}
+
+[data-ui="button"][data-state="selected"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--theme-shadow), 0 0 0 1px var(--theme-hi);
+}
+
+[data-ui="button"][data-state="active"] {
+  box-shadow: inset 2px 2px 0 var(--theme-shadow), 0 0 0 1px var(--theme-outer);
+}
+
+/* Room links carry their destination's palette, including a separate
+   subtitle color. Keep the paired foreground and background in every state. */
+[data-ui="menu-item"] {
+  border: 1px solid transparent;
+  border-left: 6px solid transparent;
+  border-radius: 2px;
+  box-shadow: 0 0 0 transparent;
+  font-size: 18px;
+  font-weight: 400;
+  text-shadow: 0 0 0 transparent;
+  cursor: url("art/hand.png") 41 5, pointer;
+}
+
+[data-ui="menu-item"]:hover {
+  border-color: currentColor;
+}
+
+[data-ui="menu-item"][data-state="selected"] {
+  border-left: 6px solid currentColor;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+[data-ui="menu-item"]:active {
+  border-color: currentColor;
+}
+
+[data-ui="tab"] {
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 6px solid transparent;
+  border-radius: 2px;
+  box-shadow: 0 0 0 transparent;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 400;
+  text-shadow: 2px 2px 0 #000000;
+  cursor: url("art/hand.png") 41 5, pointer;
+}
+
+[data-ui="tab"]:hover {
+  background: #ffffff10;
+  color: var(--theme-hi);
+}
+
+[data-ui="tab"][data-state="selected"] {
+  background:
+    conic-gradient(from 225deg at 100% 50%, var(--theme-hi) 90deg, transparent 0)
+      0 50% / 6px 12px no-repeat border-box,
+    linear-gradient(90deg, #ffffff19, #ffffff06);
+  color: var(--text);
+  border-color: transparent;
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+[data-ui="tab"]:active {
+  color: var(--theme-yellow);
+}
+
+/* Map label drafts are textareas with inline ink and point size. */
+[data-ui="input"] {
+  background: repeating-linear-gradient(90deg, #6462c4 0 18px, transparent 18px 22px)
+    0 100% / 100% 3px no-repeat var(--theme-recess);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  caret-color: currentColor;
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #000000;
+  transition: background-color 140ms ease;
+}
+
+[data-ui="input"]:hover {
+  background-color: #ffffff10;
+}
+
+[data-ui="input"]:focus-visible {
+  background-image: repeating-linear-gradient(90deg, #9e9cf8 0 18px, transparent 18px 22px);
+  background-color: var(--theme-recess);
+}
+
+[data-ui="dropdown"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  background-color: var(--theme-tr);
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-light),
+    inset 0 0 0 2px var(--theme-mid),
+    inset 0 0 0 3px var(--theme-inner),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer);
+  color: var(--text);
+  font-size: 16px;
+  text-shadow: 2px 2px 0 #000000;
+  cursor: url("art/hand.png") 41 5, pointer;
+}
+
+[data-ui="dropdown"]:checked {
+  color: var(--theme-hi);
+  background-color: var(--rail);
+}
+
+[data-ui="checkbox"] {
+  background: transparent;
+  border: 0;
+  accent-color: var(--accent);
+}
+
+[data-ui="radio"] {
+  background: transparent;
+  border: 0;
+  accent-color: var(--accent);
+}
+
+[data-ui="slider"] {
+  background: transparent;
+  border: 0;
+  accent-color: var(--friendly);
+}
+
+[data-ui="checkbox"]:checked {
+  box-shadow: 0 0 0 1px var(--theme-hi);
+}
+
+[data-ui="radio"]:checked {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--theme-hi);
+}
+
+/* Preserve native focus outlines. The extra ring works on dark and light edges. */
+[data-ui="button"]:focus-visible {
+  border-color: var(--theme-hi);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-hi);
+}
+
+[data-ui="menu-item"]:focus-visible {
+  border-color: var(--theme-hi);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-hi);
+}
+
+[data-ui="tab"]:focus-visible {
+  border-color: var(--theme-hi);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-hi);
+}
+
+[data-ui="input"]:focus-visible {
+  border-color: var(--theme-hi);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-hi);
+}
+
+[data-ui="dropdown"]:focus-visible {
+  border-color: var(--theme-hi);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-hi);
+}
+
+/* API 1 accepts only PNG cursors. Replace the hand on disabled commands
+   without affecting the native cursors of ordinary buttons and inputs. */
+[data-ui="button-primary"][data-state="disabled"] {
+  cursor: url("art/blocked.png") 11 11, default;
+}
+
+[data-ui="dropdown"][data-state="disabled"] {
+  cursor: url("art/blocked.png") 11 11, default;
+}
+
+[data-ui="input"][data-state="disabled"] {
+  background: var(--theme-recess);
+  border-color: var(--theme-inner);
+  color: #d1d2e3;
+  text-shadow: 1px 1px 0 #000000;
+  box-shadow: 0 0 0 transparent;
+}
+
+[data-ui="button"][data-state="disabled"] {
+  background: var(--theme-recess);
+  border-color: var(--theme-inner);
+  color: #d1d2e3;
+  text-shadow: 1px 1px 0 #000000;
+  box-shadow: 0 0 0 transparent;
+}
+
+[data-ui="menu-item"][data-state="disabled"] {
+  cursor: url("art/blocked.png") 11 11, default;
+  background: var(--theme-recess);
+  border-color: transparent;
+  color: #d1d2e3;
+  text-shadow: 1px 1px 0 #000000;
+  box-shadow: 0 0 0 transparent;
+}
+
+[data-ui="tab"][data-state="disabled"] {
+  cursor: url("art/blocked.png") 11 11, default;
+  background: var(--theme-recess);
+  border-color: transparent;
+  color: #d1d2e3;
+  text-shadow: 1px 1px 0 #000000;
+  box-shadow: 0 0 0 transparent;
+}
+
+@media (max-width: 640px) {
+  [data-ui="button"] { font-size: 15px; }
+  [data-ui="button-primary"] { font-size: 16px; }
+  [data-ui="menu-item"] { font-size: 16px; }
+  [data-ui="tab"] { font-size: 16px; }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "installed-shinra",
+    "name": "Shinra",
+    "version": "1.0.0",
+    "minApi": 1,
+    "description": "A Classic Blue room theme inspired by Materia UI, with silver bevels, pixel lettering, cyan labels and luminous gauges. Keeps your dice preferences independent.",
+    "author": "Tim Pskowski",
+    "license": "MIT AND OFL-1.1",
+    "url": "https://raw.githubusercontent.com/tpskowski/the-devils-themes/main/dist/shinra.devilstheme.zip",
+    "sha256": "7e808df223c96cc358b883903d166de5e87ad221012e1e8457a0edb98c666c1f",
+    "preview": "https://raw.githubusercontent.com/tpskowski/the-devils-themes/main/themes/shinra/preview.jpg",
+    "releaseNotes": "Initial release. Classic Blue for rooms only."
+  }
+]
