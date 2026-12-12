@@ -1,0 +1,240 @@
+/* Sheets and party. Keep fields compact inside app-sized columns. */
+[data-ui="character-sheet"] {
+  color: var(--text);
+  font-size: 18px;
+  border-color: var(--theme-mid);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="sheet-field"] {
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1.2;
+  border-color: var(--theme-inner);
+  text-shadow: 1px 1px 0 #000000;
+}
+
+[data-ui="sheet-field"]:focus-within {
+  color: var(--theme-hi);
+  border-color: var(--accent);
+}
+
+[data-ui="builder"] {
+  color: var(--text);
+  font-size: 18px;
+}
+
+[data-ui="inventory"] {
+  background: var(--theme-recess);
+  border-color: var(--theme-inner);
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+[data-ui="inventory"]:focus-within {
+  border-color: var(--theme-hi);
+}
+
+[data-ui="group"] {
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="hireling"] {
+  border-color: var(--theme-mid);
+  color: var(--text);
+  font-size: 18px;
+}
+
+[data-ui="npc"] {
+  color: var(--text);
+  border-color: var(--theme-mid);
+}
+
+/* Chat and reference reading surfaces */
+[data-ui="chat"] {
+  background: linear-gradient(150deg, var(--theme-tr), var(--theme-br));
+  border-color: var(--theme-mid);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="chat-message"] {
+  font-size: 18px;
+  line-height: 1.3;
+  border-color: var(--theme-divider);
+  color: var(--text);
+}
+
+[data-ui="chat-meta"] {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+[data-ui="library"] {
+  border-color: var(--theme-inner);
+  color: var(--text);
+}
+
+[data-ui="book"] {
+  font-size: 18px;
+  line-height: 1.4;
+  scrollbar-color: #a8a8b4 #262652;
+  text-decoration-color: var(--accent);
+}
+
+[data-ui="wiki"] {
+  color: var(--text);
+  border-color: var(--theme-mid);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="table-editor"] {
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="table"] {
+  background-color: var(--theme-recess);
+  color: var(--text);
+  border-color: var(--theme-mid);
+}
+
+[data-ui="table-cell"] {
+  border-color: var(--theme-divider);
+  font-size: 16px;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+[data-ui="table-cell"]:focus-within {
+  background-color: #ffffff10;
+}
+
+[data-ui="calendar"] {
+  font-size: 16px;
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="audio"] {
+  font-size: 16px;
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+/* Encounters. Keep token images and dragging cursors under Toys' control. */
+[data-ui="scene-controls"] {
+  color: var(--text);
+  border-color: var(--theme-light);
+}
+
+[data-ui="combat"] {
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="combat"][data-combat="active"] {
+  border-color: var(--theme-yellow);
+}
+
+[data-ui="combat"][data-combat="inactive"] {
+  border-color: var(--theme-mid);
+}
+
+[data-ui="combatant"] {
+  font-size: 16px;
+  border-bottom: 1px solid var(--theme-divider);
+}
+
+[data-ui="combatant"][data-relation="friendly"] {
+  background: linear-gradient(90deg, #20cc7c26, transparent 65%);
+  border-left: 3px solid var(--friendly);
+}
+
+[data-ui="combatant"][data-relation="hostile"] {
+  background: linear-gradient(90deg, #e8383838, transparent 65%);
+  border-left: 3px double var(--hostile);
+}
+
+[data-ui="combatant"][data-state="failure"] {
+  color: var(--hostile);
+  border-bottom: 1px dashed var(--theme-red);
+}
+
+[data-ui="initiative"] {
+  color: var(--accent);
+  font-family: Badge;
+  font-weight: 700;
+  font-size: 13px;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+[data-ui="map-marker"][data-relation="friendly"] {
+  border-color: var(--friendly);
+}
+
+[data-ui="map-marker"][data-relation="hostile"] {
+  border-color: var(--hostile);
+}
+
+[data-ui="map-marker"][data-state="selected"] {
+  border-color: var(--theme-yellow);
+  box-shadow: 0 0 0 1px #000000, 0 0 0 3px var(--theme-yellow);
+}
+
+/* Conditions, notices and connection feedback */
+[data-ui="connection"] {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+[data-ui="connection"][data-state="success"] { color: var(--theme-green); }
+[data-ui="connection"][data-state="loading"] { color: var(--muted); }
+[data-ui="connection"][data-state="warning"] { color: var(--theme-yellow); }
+
+[data-ui="status"] { color: var(--theme-hi); }
+[data-ui="status"][data-state="success"] { color: var(--theme-green); }
+[data-ui="status"][data-state="failure"] { color: var(--hostile); }
+[data-ui="status"][data-state="warning"] { color: var(--theme-yellow); }
+[data-ui="status"][data-turn="current"] {
+  color: var(--text);
+  border-left: 3px solid var(--theme-hi);
+  background: #ffffff10;
+}
+
+[data-ui="loading"] { color: var(--theme-hi); }
+[data-ui="empty"] { color: var(--muted); }
+
+[data-ui="notification"] {
+  background: var(--rail);
+  border: 1px solid var(--theme-mid);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+[data-ui="notification"][data-state="warning"] {
+  color: var(--theme-yellow);
+  border-left: 2px solid var(--theme-yellow);
+  background: linear-gradient(90deg, #ffffff12, transparent 75%);
+}
+
+[data-ui="notification"][data-state="critical"] {
+  color: var(--hostile);
+  border: 3px double var(--theme-red);
+  background: #380822;
+}
+
+[data-ui="countdown"][data-state="warning"] {
+  color: var(--theme-yellow);
+  background-color: #380822;
+}
+
+@media (max-width: 640px) {
+  [data-ui="character-sheet"] { font-size: 16px; }
+  [data-ui="sheet-field"] { font-size: 15px; }
+  [data-ui="table-cell"] { font-size: 15px; }
+  [data-ui="inventory"] { font-size: 15px; }
+  [data-ui="chat-message"] { font-size: 16px; }
+  [data-ui="book"] { font-size: 16px; }
+}

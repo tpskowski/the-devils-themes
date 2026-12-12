@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "minApi": 1,
+  "id": "installed-shinra",
+  "name": "Shinra",
+  "version": "1.0.0",
+  "description": "A Classic Blue room theme inspired by Materia UI, with silver bevels, pixel lettering, cyan labels and luminous gauges. Keeps your dice preferences independent.",
+  "author": "Tim Pskowski",
+  "copyright": "Copyright (c) 2026 Tim Pskowski",
+  "license": "MIT AND OFL-1.1",
+  "homepage": "https://github.com/tpskowski/the-devils-themes",
+  "source": "https://github.com/tpskowski/the-devils-themes/tree/main/themes/shinra",
+  "room": {
+    "scheme": "dark",
+    "colors": {
+      "bg": "#000000",
+      "surface": "#000050",
+      "rail": "#000020",
+      "text": "#f0f0f4",
+      "muted": "#b6b8d2",
+      "line": "#6462c4",
+      "accent": "#38c8e8",
+      "accent-soft": "#222286",
+      "button-text": "#000020",
+      "friendly": "#5cecb0",
+      "hostile": "#ff9999",
+      "dice-match-1": "#ffa799",
+      "dice-match-2": "#83dfc2",
+      "dice-match-3": "#f5cf92",
+      "dice-match-4": "#cabefa"
+    }
+  },
+  "preview": "preview.jpg",
+  "assets": [
+    { "path": "preview.jpg", "credit": "Shinra sample rendered with The Devil's Toys theme API", "license": "MIT" },
+    { "path": "fonts/pixelify-sans.woff2", "credit": "Pixelify Sans Regular, The Pixelify Sans Project Authors", "license": "OFL-1.1" },
+    { "path": "fonts/silkscreen-700.woff2", "credit": "Silkscreen Bold, The Silkscreen Project Authors", "license": "OFL-1.1" },
+    { "path": "fonts/press-start-2p-400.woff2", "credit": "Press Start 2P, The Press Start 2P Project Authors", "license": "OFL-1.1" },
+    { "path": "art/hand.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/blocked.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/menu.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/book.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/save.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/add.png", "credit": "Shinra", "license": "MIT" },
+    { "path": "art/search.png", "credit": "Shinra", "license": "MIT" }
+  ],
+  "fonts": [
+    { "family": "Pixelify", "path": "fonts/pixelify-sans.woff2", "fallback": "system-ui" },
+    { "family": "Badge", "path": "fonts/silkscreen-700.woff2", "weight": 700, "fallback": "sans-serif" },
+    { "family": "Digits", "path": "fonts/press-start-2p-400.woff2", "fallback": "monospace" }
+  ],
+  "typography": {
+    "application": "Pixelify",
+    "heading": "Pixelify",
+    "button": "Pixelify",
+    "menu-item": "Pixelify",
+    "label": "Pixelify"
+  },
+  "icons": {
+    "menu": "art/menu.png",
+    "book": "art/book.png",
+    "save": "art/save.png",
+    "add": "art/add.png",
+    "search": "art/search.png"
+  },
+  "effects": { "pulse": "#e83838" },
+  "stylesheets": [
+    "styles/windows.css",
+    "styles/type.css",
+    "styles/controls.css",
+    "styles/room.css",
+    "styles/meters.css"
+  ]
+}

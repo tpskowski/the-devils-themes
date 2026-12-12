@@ -1,0 +1,135 @@
+/* Classic Blue · Materia UI tokens.css and base.css. API 1 constants are colors only. */
+[data-ui="application"] {
+  --theme-tl: #0000b0;
+  --theme-tr: #000080;
+  --theme-bl: #000050;
+  --theme-br: #000020;
+  --theme-outer: #101016;
+  --theme-slope: #7e808a;
+  --theme-light: #eceef2;
+  --theme-mid: #989aa8;
+  --theme-inner: #44466c;
+  --theme-shadow: #181a48;
+  --theme-hi: #7cf4ff;
+  --theme-yellow: #f0e442;
+  --theme-red: #e83838;
+  --theme-green: #5ce46c;
+  --theme-divider: #363862;
+  --theme-recess: #00001f66;
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+  accent-color: var(--accent);
+}
+
+/* Nested content keeps the parent gradient visible. Major frames come last
+   because a single Toys surface can be both a panel and a window. */
+[data-ui="window-content"] {
+  color: var(--text);
+  scrollbar-color: #a8a8b4 #262652;
+}
+
+[data-ui="home"] {
+  border-color: var(--theme-inner);
+}
+
+[data-ui="room-config"] {
+  background-color: var(--rail);
+  color: var(--text);
+}
+
+[data-ui="navigation"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  border: 1px solid var(--theme-light);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px var(--theme-inner), 0 0 0 1px var(--theme-outer);
+}
+
+[data-ui="sidebar"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-mid),
+    inset 0 0 0 2px var(--theme-inner),
+    inset 0 0 0 3px var(--theme-shadow),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer),
+    0 3px 10px #000000bf;
+  color: var(--text);
+}
+
+[data-ui="panel"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-mid),
+    inset 0 0 0 2px var(--theme-inner),
+    inset 0 0 0 3px var(--theme-shadow),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer),
+    0 3px 10px #000000bf;
+  color: var(--text);
+}
+
+[data-ui="dialog"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-mid),
+    inset 0 0 0 2px var(--theme-inner),
+    inset 0 0 0 3px var(--theme-shadow),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer),
+    0 3px 10px #000000bf;
+  color: var(--text);
+}
+
+[data-ui="window"] {
+  background:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--theme-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--theme-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--theme-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--theme-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--theme-tl), var(--theme-br));
+  border: 2px solid var(--theme-light);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px var(--theme-mid),
+    inset 0 0 0 2px var(--theme-inner),
+    inset 0 0 0 3px var(--theme-shadow),
+    0 0 0 1px var(--theme-slope),
+    0 0 0 2px var(--theme-outer),
+    0 3px 10px #000000bf;
+  color: var(--text);
+}
+
+[data-ui="tooltip"] {
+  background: linear-gradient(135deg, var(--theme-tr), var(--theme-br));
+  border: 1px solid var(--theme-light);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--theme-inner), 2px 3px 0 #000000bf;
+  color: var(--text);
+}
